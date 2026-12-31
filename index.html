@@ -2,695 +2,418 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shy Tangerine - Independent Games for Curious Minds</title>
-    <meta name="description" content="Shy Tangerine is an independent studio making games that invite you to think. Our first game, Memorias Perdidas, is in development.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shy Tangerine • Family games</title>
+    <meta name="description" content="Shy Tangerine is a small indie studio working on its first game for kids and grown-ups to play together.">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%234a4a4a'/><g fill='%23ff6b35'><path d='M50 20c-8 0-14 6-14 14 0 4 2 8 5 10l7-7c3-3 3-8 0-11-1-1-3-2-5-2s-4 1-5 2l7 7c3 3 3 8 0 11s-8 3-11 0-3-8 0-11l7-7c-3-2-7-6-7-10 0-8 6-14 14-14z' transform='rotate(0 50 50)'/><path d='M50 20c-8 0-14 6-14 14 0 4 2 8 5 10l7-7c3-3 3-8 0-11-1-1-3-2-5-2s-4 1-5 2l7 7c3 3 3 8 0 11s-8 3-11 0-3-8 0-11l7-7c-3-2-7-6-7-10 0-8 6-14 14-14z' transform='rotate(51.4 50 50)'/><path d='M50 20c-8 0-14 6-14 14 0 4 2 8 5 10l7-7c3-3 3-8 0-11-1-1-3-2-5-2s-4 1-5 2l7 7c3 3 3 8 0 11s-8 3-11 0-3-8 0-11l7-7c-3-2-7-6-7-10 0-8 6-14 14-14z' transform='rotate(102.8 50 50)'/><path d='M50 20c-8 0-14 6-14 14 0 4 2 8 5 10l7-7c3-3 3-8 0-11-1-1-3-2-5-2s-4 1-5 2l7 7c3 3 3 8 0 11s-8 3-11 0-3-8 0-11l7-7c-3-2-7-6-7-10 0-8 6-14 14-14z' transform='rotate(154.2 50 50)'/><path d='M50 20c-8 0-14 6-14 14 0 4 2 8 5 10l7-7c3-3 3-8 0-11-1-1-3-2-5-2s-4 1-5 2l7 7c3 3 3 8 0 11s-8 3-11 0-3-8 0-11l7-7c-3-2-7-6-7-10 0-8 6-14 14-14z' transform='rotate(205.6 50 50)'/><path d='M50 20c-8 0-14 6-14 14 0 4 2 8 5 10l7-7c3-3 3-8 0-11-1-1-3-2-5-2s-4 1-5 2l7 7c3 3 3 8 0 11s-8 3-11 0-3-8 0-11l7-7c-3-2-7-6-7-10 0-8 6-14 14-14z' transform='rotate(257 50 50)'/></g></svg>">
+    <!-- Favicon: same drawing as the header logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%2349884f' d='M32 20Q30 0 55 6Q50 20 32 20'/><path fill='%2376af47' d='M33 19Q14 22 12 4Q31 3 33 19'/><rect x='3' y='16' width='58' height='46' rx='23' fill='%23ff802e'/><path d='M11 33Q13 27 20 24' fill='none' stroke='%23ffb650' stroke-width='5' stroke-linecap='round'/><path d='M20 38v3m24-3v3m-16 2q4 6 8 0' fill='none' stroke='%23412d28' stroke-width='4' stroke-linecap='round'/><path d='M14 46h4m28 0h4' stroke='%23fa5240' stroke-width='5' stroke-linecap='round'/></svg>">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@400;500&family=Libre+Franklin:wght@400;600&display=swap">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        // tangerine and charcoal are the brand colors. White text on tangerine
-                        // only reaches 2.8:1, so use ink on tangerine and rind for text on white.
-                        tangerine: '#ff6b35',
-                        charcoal: '#4a4a4a',
-                        rind: '#b93c0a',
-                        ink: '#262626',
-                        mist: '#e8ebed'
-                    },
-                    fontFamily: {
-                        display: ['"Brygada 1918"', 'Georgia', 'serif'],
-                        sans: ['"Libre Franklin"', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        };
-
-        // Lets the CSS hide cards before their reveal only when scripts can show them again
-        document.documentElement.classList.add('js');
-    </script>
-
-    <!-- Custom Styles -->
     <style>
-        /* Keeps section links and focused fields clear of the fixed menu */
-        html { scroll-padding-top: 4rem; }
-
-        /* Shared components */
-        .section { padding-block: clamp(4.5rem, 9vw, 8rem); }
-        .wrap { max-width: 77rem; margin-inline: auto; padding-inline: clamp(1.25rem, 3.5vw, 2.5rem); }
-        /* Every section hangs its heading on the left and its content on the right */
-        .split { display: grid; gap: 2rem 4rem; }
-        @media (min-width: 1024px) {
-            .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+        /* Base */
+        * { box-sizing: border-box; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
         }
-        .section-title {
-            font: 400 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1.05 "Brygada 1918", Georgia, serif;
-            letter-spacing: -0.015em;
+        body {
+            margin: 0;
+            color: #213853;
+            background: #fffaec;
+            font: 600 18px/1.5 'Segoe UI', system-ui, sans-serif;
         }
-        .statement {
-            max-width: 24em;
-            font: 400 clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem)/1.35 "Brygada 1918", Georgia, serif;
-            text-wrap: pretty;
+        h1, h2, h3, p { margin: 0; }
+        a, button {
+            font: inherit;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
         }
-        .subtitle { font: 500 1.5rem/1.25 "Brygada 1918", Georgia, serif; }
-        .btn {
-            display: inline-block;
-            padding: 0.8rem 1.5rem;
-            border-radius: 4px;
-            background: #262626;
-            color: #fff;
-            font-weight: 600;
-            text-align: center;
-            transition: background-color 0.2s ease;
+        button {
+            background: none;
+            border: 0;
+            padding: 0;
         }
-        .btn:hover { background: #4a4a4a; }
-        .btn-tangerine { background: #ff6b35; color: #262626; }
-        .btn-tangerine:hover { background: #ff8a5e; }
-        .field {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            border: 1px solid #767676;
-            border-radius: 4px;
-            background: #fff;
-            color: #262626;
-        }
-        .field::placeholder { color: #666; opacity: 1; }
-        .text-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
-        .text-link:hover { text-decoration-thickness: 2px; }
-
-        /* Keyboard focus: the white halo keeps the ring visible on every background */
-        :focus-visible {
-            outline: 3px solid #262626;
-            outline-offset: 2px;
-            box-shadow: 0 0 0 7px #fff;
+        a:focus-visible, button:focus-visible {
+            outline: 4px solid #7255c9;
+            outline-offset: 6px;
         }
 
-        /* Memory exercise: the seven segments of a tangerine */
-        .js-only { display: none; }
-        .js .js-only { display: block; }
-        .segment path {
-            fill: #ff6b35;
-            stroke: #ff6b35;
-            stroke-width: 14;
-            stroke-linejoin: round;
-            transition: fill 0.15s ease, stroke 0.15s ease, transform 0.15s ease;
+        /* Header */
+        header, footer, .brand, nav {
+            display: flex;
+            align-items: center;
         }
-        .segment { -webkit-tap-highlight-color: transparent; }
-        .is-recalling .segment { cursor: pointer; }
-        @media (hover: hover) {
-            .is-recalling .segment:hover path { fill: #ff8a5e; stroke: #ff8a5e; }
-        }
-        .segment:focus-visible { outline: none; box-shadow: none; }
-        .segment:focus-visible path { stroke: #fff; }
-        .segment.is-lit path { fill: #fff !important; stroke: #fff !important; transform: translateY(-7px); }
-
-        /* Memorias Perdidas: the title fades with every repetition, like a memory */
-        .fading-title {
-            font: 400 min(10.3vw, 8.5rem)/0.9 "Brygada 1918", Georgia, serif;
-            letter-spacing: -0.035em;
-            white-space: nowrap;
-        }
-        .fading-title span { display: block; }
-        .fading-title span + span { margin-top: -0.42em; }
-
-        /* Our Games: a solid band is in development, a dashed outline is only planned */
-        .game-card { transition: opacity 0.7s ease, background-color 0.2s ease; }
-        .js .game-card:not(.is-visible) { opacity: 0; }
-        .is-planned { border: 2px dashed #6b6b6b; }
-        .is-planned:hover { background: #fff; border-style: solid; }
-        .status { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
-        .status svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
-
-        /* Shy Tangerine Logo Styles */
-        .shy-logo {
-            width: 48px;
-            height: 48px;
+        header, footer { justify-content: space-between; }
+        header {
             position: relative;
-            display: inline-block;
-            flex-shrink: 0;
+            z-index: 3;
+            height: 88px;
+            padding: 0 6%;
         }
+        .brand {
+            gap: 9px;
+            font-size: 25px;
+            font-weight: 1000;
+            letter-spacing: -1.4px;
+        }
+        .brand svg {
+            width: 54px;
+            transform: rotate(-9deg);
+        }
+        nav {
+            gap: 3vw;
+            font-size: 17px;
+            font-weight: 750;
+        }
+        nav a:not(.cta):hover, footer a:hover { color: #cf4b18; }
+        #menu { display: none; }
 
-        .logo-circle {
-            width: 100%;
-            height: 100%;
-            background: #4a4a4a;
-            border-radius: 50%;
+        /* Call to action button */
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 29px;
+            border-radius: 50px;
+            background: #fc6528;
+            box-shadow: 0 5px #cc471b;
+            color: white;
+            font-weight: 800;
+            transition: .2s;
+        }
+        .cta:hover {
+            transform: translateY(-3px);
+            background: #ed551e;
+        }
+        .cta svg {
+            width: 24px;
+            height: 24px;
+        }
+        header .cta {
+            padding: 10px 22px;
+            box-shadow: 0 4px #cc471b;
+            font-size: 16px;
+        }
+        /* The copy inside the menu only shows on small screens */
+        nav .cta { display: none; }
+
+        /* Hero */
+        .hero {
             position: relative;
-            overflow: hidden;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            height: 46vw;
+            min-height: 550px;
+            max-height: 850px;
+            background: #b4edfa url(images/hero.webp) center center/cover no-repeat;
         }
-
-        .logo-petal {
+        .intro {
+            width: 45%;
+            margin-left: 7%;
+            padding-bottom: 3%;
+        }
+        .intro p {
+            width: 91%;
+            max-width: 25em;
+            margin: 24px 0 28px;
+            font-size: clamp(18px, 1.5vw, 24px);
+        }
+        .wave {
             position: absolute;
-            background: #ff6b35;
-            border-radius: 50% 0;
-            transform-origin: 100% 100%;
+            bottom: -1px;
+            left: 0;
+            z-index: -1;
+            width: 100%;
+            height: 6%;
         }
 
-        .logo-petal:nth-child(1) {
-            width: 45%;
-            height: 45%;
-            top: 5%;
-            left: 27.5%;
-            transform: rotate(0deg);
+        /* Headings: h1 and h2 are drawn as SVG by the script below */
+        h1 {
+            width: 100%;
+            max-width: 780px;
+        }
+        h1 svg, h2 svg {
+            display: block;
+            width: 100%;
+            overflow: visible;
+        }
+        h2 {
+            position: relative;
+            width: min(310px, 65vw);
+            margin: 0 auto 40px;
+        }
+        h2::before, h2::after {
+            content: '✦';
+            position: absolute;
+            top: 0;
+            left: -16%;
+            color: #ffb629;
+            font-size: 36px;
+            transform: rotate(-14deg);
+        }
+        h2::after {
+            right: -16%;
+            left: auto;
+            transform: rotate(15deg);
+        }
+        h3 {
+            font-size: clamp(28px, 3vw, 46px);
+            font-weight: 950;
+            letter-spacing: -.045em;
         }
 
-        .logo-petal:nth-child(2) {
-            width: 45%;
-            height: 45%;
-            top: 13.5%;
-            right: 5%;
-            transform: rotate(51.4deg);
+        /* About us and newsletter */
+        #studio, #news { text-align: center; }
+        #studio {
+            padding: 75px 6%;
+            background: #fffaec;
+        }
+        #studio h2 { margin-bottom: 22px; }
+        #news {
+            padding: 68px 6%;
+            background: #ffe5c2;
+        }
+        #studio p, #news p {
+            max-width: 610px;
+            margin: 15px auto 30px;
         }
 
-        .logo-petal:nth-child(3) {
-            width: 45%;
-            height: 45%;
-            bottom: 13.5%;
-            right: 5%;
-            transform: rotate(102.8deg);
+        footer {
+            padding: 35px 6%;
+            font-size: 15px;
         }
 
-        .logo-petal:nth-child(4) {
-            width: 45%;
-            height: 45%;
-            bottom: 5%;
-            left: 27.5%;
-            transform: rotate(154.2deg);
+        @media (max-width: 950px) {
+            header { padding: 0 4%; }
+            nav { gap: 18px; }
+            .brand { font-size: 21px; }
+            .hero { min-height: 480px; }
+            .intro p { font-size: 17px; }
         }
 
-        .logo-petal:nth-child(5) {
-            width: 45%;
-            height: 45%;
-            bottom: 13.5%;
-            left: 5%;
-            transform: rotate(205.6deg);
+        @media (min-width: 761px) {
+            .intro {
+                width: 42%;
+                margin-left: 6%;
+            }
+            /* Lightens the illustration behind the text */
+            .hero::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                background: linear-gradient(100deg, #bdefff77 20%, #c6efff66 39%, transparent 52%);
+            }
         }
 
-        .logo-petal:nth-child(6) {
-            width: 45%;
-            height: 45%;
-            top: 13.5%;
-            left: 5%;
-            transform: rotate(257deg);
+        @media (min-width: 761px) and (max-width: 950px) {
+            .hero {
+                min-height: 440px;
+                background-position: 58% center;
+                background-size: 135% 100%;
+            }
+            .intro {
+                width: 43%;
+                margin-left: 4%;
+            }
+            .intro p { margin: 15px 0 22px; }
         }
 
-        .logo-petal:nth-child(7) {
-            width: 45%;
-            height: 45%;
-            top: 27.5%;
-            left: 27.5%;
-            transform: rotate(308.4deg);
+        @media (max-width: 760px) {
+            header {
+                height: 72px;
+                padding: 0 5%;
+            }
+            .brand svg { width: 43px; }
+            .cta {
+                padding: 12px 23px;
+                font-size: 17px;
+            }
+            header .cta { display: none; }
+
+            /* Dropdown menu */
+            #menu {
+                display: block;
+                font-size: 26px;
+            }
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 20px 0 32px;
+                border-radius: 0 0 28px 28px;
+                background: #fffaec;
+            }
+            nav.open {
+                display: flex;
+                flex-direction: column;
+            }
+            nav .cta { display: flex; }
+
+            /* The illustration sits below the text and fades into the sky color */
+            .hero {
+                display: block;
+                height: auto;
+                min-height: 0;
+                max-height: none;
+                padding: 48px 0 82vw;
+                background-color: #bfecfa;
+                background-position: 81% bottom;
+                background-size: auto 85vw;
+            }
+            .hero::before {
+                content: '';
+                position: absolute;
+                inset: auto 0 71vw;
+                z-index: -1;
+                height: 18vw;
+                background: linear-gradient(#bfecfa 50%, transparent);
+            }
+            .intro {
+                width: 90%;
+                margin: auto;
+                padding: 0;
+                text-align: center;
+            }
+            .intro p { margin: 20px auto; }
+            .wave { height: 4%; }
+            h1 {
+                width: min(90%, 410px);
+                margin: auto;
+            }
+            h2 { margin-bottom: 28px; }
+            footer {
+                flex-direction: column;
+                gap: 18px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-            .js .game-card:not(.is-visible) { opacity: 1; }
-            .segment.is-lit path { transform: none; }
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
         }
     </style>
 </head>
-<body class="bg-white font-sans text-ink text-[1.0625rem] leading-relaxed">
-    <!-- Navigation -->
-    <nav class="bg-white fixed w-full top-0 z-50">
-        <div class="wrap">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center">
-<div class="shy-logo" aria-hidden="true">
-    <div class="logo-circle">
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-    </div>
-</div>
-                    <div class="ml-3">
-                        <div class="font-display font-medium text-2xl leading-6">Shy Tangerine</div>
-                        <div class="text-xs text-charcoal">Game Studio</div>
-                    </div>
-                </div>
-                <div class="hidden lg:flex items-center gap-8 text-base">
-                    <a href="#about" class="hover:text-rind">About</a>
-                    <a href="#games" class="hover:text-rind">Our Games</a>
-                    <a href="#philosophy" class="hover:text-rind">Our Philosophy</a>
-                    <a href="#contact" class="btn !py-2 !px-4">Get in Touch</a>
-                </div>
-                <!-- Mobile menu button -->
-                <button id="mobile-menu-button" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden rounded p-2.5 -mr-2.5 hover:text-rind">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-        <!-- Mobile menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white">
-            <div class="px-2 pb-4 text-lg">
-                <a href="#about" class="block px-3 py-2.5 hover:bg-mist">About</a>
-                <a href="#games" class="block px-3 py-2.5 hover:bg-mist">Our Games</a>
-                <a href="#philosophy" class="block px-3 py-2.5 hover:bg-mist">Our Philosophy</a>
-                <a href="#contact" class="block px-3 py-2.5 font-semibold text-rind hover:bg-mist">Get in Touch</a>
-            </div>
-        </div>
-    </nav>
+<body>
+    <header id="home">
+        <a class="brand" href="#home">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path fill="#49884f" d="M32 20Q30 0 55 6Q50 20 32 20"/>
+                <path fill="#76af47" d="M33 19Q14 22 12 4Q31 3 33 19"/>
+                <rect x="3" y="16" width="58" height="46" rx="23" fill="#ff802e"/>
+                <path d="M11 33Q13 27 20 24" fill="none" stroke="#ffb650" stroke-width="5" stroke-linecap="round"/>
+                <path d="M20 38v3m24-3v3m-16 2q4 6 8 0" fill="none" stroke="#412d28" stroke-width="4" stroke-linecap="round"/>
+                <path d="M14 46h4m28 0h4" stroke="#fa5240" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            Shy Tangerine
+        </a>
+        <nav id="links">
+            <a href="#studio">About us</a>
+            <a href="#news">Updates</a>
+        </nav>
+        <a class="cta" href="mailto:hello@shytangerine.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="15" rx="4"/>
+                <path d="m3 7 9 7 9-7"/>
+            </svg>
+            Say hello
+        </a>
+        <button id="menu" type="button" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="bg-charcoal text-white pt-16">
-        <div class="wrap grid lg:grid-cols-2 gap-x-12 gap-y-16 items-center py-14 lg:py-16">
-            <div>
-                <h1 class="font-display tracking-tight">
-                    <span class="block text-2xl md:text-3xl tracking-normal">Welcome to</span>
-                    <span class="block mt-3 text-[clamp(4rem,9vw,7.25rem)] leading-[0.88]">Shy<br>Tangerine</span>
-                </h1>
-                <p class="mt-9 max-w-md text-xl leading-relaxed">
-                    We are an independent studio making games that invite you to think,
-                    and that stay with you after you stop playing.
-                </p>
-                <p class="mt-5 max-w-md text-xl leading-relaxed">
-                    Our first game, <a href="#games" class="text-link"><cite lang="es" class="not-italic">Memorias Perdidas</cite></a>, is in development.
-                </p>
+    <main>
+        <section class="hero">
+            <div class="intro">
+                <h1 aria-label="Little games, big smiles."></h1>
+                <p>We’re Shy Tangerine, an indie studio working on our first game for kids and grown-ups to play together.</p>
+                <a class="cta" href="#news">Get updates ↓</a>
             </div>
+            <svg class="wave" viewBox="0 0 1440 45" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#fffaec" d="M0 16Q90 -5 180 16T360 16T540 16T720 16T900 16T1080 16T1260 16T1440 16V46H0Z"/>
+            </svg>
+        </section>
 
-            <!-- Memory exercise -->
-            <div id="exercise" class="w-full max-w-[30rem] mx-auto lg:mr-0">
-                <svg viewBox="-256 -256 512 512" class="w-full" role="group" aria-label="Tangerine with seven segments">
-                    <circle r="249" fill="none" stroke="#ff6b35" stroke-width="4"/>
-                    <g class="segment" transform="rotate(0)"><path d="M-86.1-207.9A225 225 0 0 1 86.1-207.9L26.3-86.1A90 90 0 0 0-26.3-86.1z"/></g>
-                    <g class="segment" transform="rotate(51.43)"><path d="M-86.1-207.9A225 225 0 0 1 86.1-207.9L26.3-86.1A90 90 0 0 0-26.3-86.1z"/></g>
-                    <g class="segment" transform="rotate(102.86)"><path d="M-86.1-207.9A225 225 0 0 1 86.1-207.9L26.3-86.1A90 90 0 0 0-26.3-86.1z"/></g>
-                    <g class="segment" transform="rotate(154.29)"><path d="M-86.1-207.9A225 225 0 0 1 86.1-207.9L26.3-86.1A90 90 0 0 0-26.3-86.1z"/></g>
-                    <g class="segment" transform="rotate(205.71)"><path d="M-86.1-207.9A225 225 0 0 1 86.1-207.9L26.3-86.1A90 90 0 0 0-26.3-86.1z"/></g>
-                    <g class="segment" transform="rotate(257.14)"><path d="M-86.1-207.9A225 225 0 0 1 86.1-207.9L26.3-86.1A90 90 0 0 0-26.3-86.1z"/></g>
-                    <g class="segment" transform="rotate(308.57)"><path d="M-86.1-207.9A225 225 0 0 1 86.1-207.9L26.3-86.1A90 90 0 0 0-26.3-86.1z"/></g>
-                    <text id="exercise-length" y="27" text-anchor="middle" fill="#fff" font-size="80" class="font-display" aria-hidden="true"></text>
-                </svg>
-                <div class="js-only mt-7">
-                    <div class="flex items-start justify-between gap-6 min-h-[6.5rem]">
-                        <div>
-                            <h2 class="subtitle">How much can you hold in mind?</h2>
-                            <p id="exercise-status" class="mt-1.5" role="status">Watch the segments light up, then repeat the order.</p>
-                            <!-- The sequence in words, for people who cannot see the segments -->
-                            <p id="exercise-sequence" class="sr-only" aria-live="polite"></p>
-                        </div>
-                        <button id="exercise-start" type="button" class="btn btn-tangerine shrink-0">Begin</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <section id="studio">
+            <h2 aria-label="About us"></h2>
+            <p>We’re a small indie studio with a soft spot for shared adventures. We want the youngest player to grab the controller, the oldest to lean in, and everyone to get a turn.</p>
+            <p>We build around simple controls, kid-friendly worlds and challenges that reward a little teamwork.</p>
+        </section>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="wrap">
-            <div class="split">
-                <h2 class="section-title">Who We Are</h2>
-                <div>
-                    <p class="statement">
-                        We're a small indie game studio with a simple conviction: a game can hold an idea
-                        as well as a book or a film can.
-                    </p>
-                    <div class="mt-12 grid md:grid-cols-2 gap-x-12 gap-y-8">
-                        <div>
-                            <h3 class="subtitle mb-3">Play as a Way of Thinking</h3>
-                            <p>
-                                At Shy Tangerine, we believe that the best games are the ones you keep
-                                turning over in your mind. We design for attention, for doubt, and for
-                                the moment when something finally makes sense.
-                            </p>
-                        </div>
-                        <ul class="space-y-3 md:pt-10 list-disc pl-5 marker:text-tangerine">
-                            <li>Ideas before spectacle</li>
-                            <li>Questions without a single answer</li>
-                            <li>Easy to learn, slow to exhaust</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="split mt-20 lg:mt-28">
-                <h3 class="subtitle lg:pt-3">Our Mission</h3>
-                <p class="font-display text-[clamp(2.125rem,1.4rem+3vw,4rem)] leading-[1.12] tracking-tight [text-wrap:balance]">
-                    “To create games that reward curiosity, one question at a time.”
-                </p>
-            </div>
-        </div>
-    </section>
+        <section id="news">
+            <h3>Stay in the loop</h3>
+            <p>Join our mailing list for a peek behind the scenes and a note when our first game is ready.</p>
+            <a class="cta" href="mailto:hello@shytangerine.com?subject=Newsletter%20subscription">Join the newsletter ↗</a>
+        </section>
+    </main>
 
-    <!-- Games Section -->
-    <section id="games" class="bg-mist">
-        <div class="wrap split pt-[clamp(4.5rem,9vw,8rem)] pb-12 lg:pb-16">
-            <h2 class="section-title">Our Games</h2>
-            <p class="statement">One game in development, and two ideas waiting for their turn.</p>
-        </div>
-
-        <!-- In Development: Memorias Perdidas -->
-        <div class="game-card bg-tangerine overflow-hidden">
-            <div class="wrap py-14 lg:py-20">
-                <h3 lang="es" class="fading-title">
-                    <span>Memorias Perdidas</span>
-                    <span class="opacity-40" aria-hidden="true">Memorias Perdidas</span>
-                    <span class="opacity-20" aria-hidden="true">Memorias Perdidas</span>
-                    <span class="opacity-10" aria-hidden="true">Memorias Perdidas</span>
-                </h3>
-                <div class="split mt-10 lg:mt-14">
-                    <p class="status self-start text-lg">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#262626" stroke-width="3"/><path d="M12 5a7 7 0 0 1 0 14z" fill="#262626"/></svg>
-                        In Development
-                    </p>
-                    <p class="statement">
-                        Our debut game. The title is Spanish for “lost memories”.
-                        We will share more as the work takes shape.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Planned games -->
-        <div class="wrap pt-10 lg:pt-14 grid md:grid-cols-2 gap-6 lg:gap-10">
-            <div class="game-card is-planned p-6 sm:p-9">
-                <h3 class="font-display text-3xl mb-3">Puzzle Paradise</h3>
-                <p class="mb-6 max-w-md">
-                    Demanding puzzles that reward patience, close observation
-                    and thinking out loud with someone else.
-                </p>
-                <p class="status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#262626" stroke-width="3" stroke-dasharray="4 3.85"/></svg>Planned</p>
-            </div>
-            <div class="game-card is-planned p-6 sm:p-9">
-                <h3 class="font-display text-3xl mb-3">Creative Canvas</h3>
-                <p class="mb-6 max-w-md">
-                    An artistic adventure about composition,
-                    and about learning to look before you make.
-                </p>
-                <p class="status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#262626" stroke-width="3" stroke-dasharray="4 3.85"/></svg>Planned</p>
-            </div>
-        </div>
-
-        <!-- Newsletter Signup -->
-        <div class="wrap split section">
-            <h3 class="font-display text-4xl">Stay Updated</h3>
-            <div class="max-w-xl">
-                <p class="mb-5">
-                    Be the first to know when our games launch, and read notes on how we make them.
-                </p>
-                <form class="flex flex-col sm:flex-row gap-3">
-                    <input
-                        type="email"
-                        placeholder="Enter your email address"
-                        aria-label="Enter your email address"
-                        class="field sm:flex-1"
-                        required
-                    />
-                    <button type="submit" class="btn">Subscribe</button>
-                </form>
-                <p class="mt-3 text-base">We respect your privacy. No spam, ever.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Philosophy Section -->
-    <section id="philosophy" class="section">
-        <div class="wrap split">
-            <h2 class="section-title">Our Philosophy</h2>
-            <div>
-                <p class="statement">What drives us to make games worth thinking about.</p>
-                <dl class="mt-14 grid sm:grid-cols-2 gap-x-12 gap-y-12">
-                    <div>
-                        <dt class="font-display text-3xl mb-2 text-rind">Curiosity</dt>
-                        <dd>A good game begins with a question we cannot answer yet.</dd>
-                    </div>
-                    <div>
-                        <dt class="font-display text-3xl mb-2 text-rind">Growth</dt>
-                        <dd>Every game should teach something valuable and meaningful.</dd>
-                    </div>
-                    <div>
-                        <dt class="font-display text-3xl mb-2 text-rind">Joy</dt>
-                        <dd>Understanding something for the first time is a pleasure in itself.</dd>
-                    </div>
-                    <div>
-                        <dt class="font-display text-3xl mb-2 text-rind">Conversation</dt>
-                        <dd>The best games are still being discussed long after they end.</dd>
-                    </div>
-                </dl>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section bg-charcoal text-white">
-        <div class="wrap grid lg:grid-cols-2 gap-x-16 gap-y-14">
-            <div>
-                <h2 class="section-title">Let's Connect</h2>
-                <p class="statement mt-6 max-w-md">
-                    Have a question, an idea or a disagreement? We'd love to hear from you.
-                </p>
-                <dl class="mt-10 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3">
-                    <dt class="font-semibold">Email Us</dt>
-                    <dd>hello@shytangerine.com</dd>
-                    <dt class="font-semibold">Follow Us</dt>
-                    <dd>@ShyTangerine</dd>
-                    <dt class="font-semibold">Newsletter</dt>
-                    <dd>Get game updates</dd>
-                </dl>
-            </div>
-            <div>
-                <h3 class="subtitle mb-5">Send us a message</h3>
-                <form class="space-y-4">
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <input type="text" placeholder="Your Name" aria-label="Your Name" class="field" />
-                        <input type="email" placeholder="Your Email" aria-label="Your Email" class="field" />
-                    </div>
-                    <textarea rows="6" placeholder="Your Message" aria-label="Your Message" class="field block resize-none"></textarea>
-                    <button type="submit" class="btn btn-tangerine">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-ink text-white py-16 text-base">
-        <div class="wrap">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-10">
-                <div class="col-span-2">
-                    <div class="flex items-center mb-4">
-<div class="shy-logo" aria-hidden="true">
-    <div class="logo-circle">
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-        <div class="logo-petal"></div>
-    </div>
-</div>
-                        <div class="ml-3">
-                            <div class="font-display font-medium text-2xl leading-6">Shy Tangerine</div>
-                            <div class="text-xs text-gray-300">Game Studio</div>
-                        </div>
-                    </div>
-                    <p class="text-gray-300 mb-4 max-w-sm">
-                        Independent games for curious minds.
-                    </p>
-                    <div class="flex gap-5">
-                        <a href="#" class="py-1 hover:underline">Twitter</a>
-                        <a href="#" class="py-1 hover:underline">Instagram</a>
-                        <a href="#" class="py-1 hover:underline">YouTube</a>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-3">Studio</h4>
-                    <ul class="space-y-1 text-gray-300">
-                        <li><a href="#about" class="inline-block py-1 hover:text-white hover:underline">About Us</a></li>
-                        <li><a href="#games" class="inline-block py-1 hover:text-white hover:underline">Our Games</a></li>
-                        <li><a href="#philosophy" class="inline-block py-1 hover:text-white hover:underline">Philosophy</a></li>
-                        <li><a href="#contact" class="inline-block py-1 hover:text-white hover:underline">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-3">Resources</h4>
-                    <ul class="space-y-1 text-gray-300">
-                        <li><a href="#" class="inline-block py-1 hover:text-white hover:underline">Press Kit</a></li>
-                        <li><a href="#" class="inline-block py-1 hover:text-white hover:underline">Privacy Policy</a></li>
-                        <li><a href="#" class="inline-block py-1 hover:text-white hover:underline">Terms of Service</a></li>
-                        <li><a href="#" class="inline-block py-1 hover:text-white hover:underline">Support</a></li>
-                    </ul>
-                </div>
-            </div>
-            <p class="mt-14 text-gray-300">&copy; 2024 Shy Tangerine.</p>
-        </div>
+    <footer>
+        © Shy Tangerine Game Studio
+        <a href="#home">Back to top ↑</a>
     </footer>
 
-    <!-- JavaScript -->
     <script>
-        const menuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
+        // Hand-drawn letters for the headings: [width, SVG path]. Add a glyph here
+        // before using a new character in an h1 or h2.
+        const glyphs = {
+            L: [36, 'M5 3V53H35'],
+            A: [48, 'M2 53L21 5Q24 -1 27 5L46 53M10 38H38'],
+            a: [37, 'M34 21V53M34 37C34 14 2 15 2 37C2 59 34 60 34 37'],
+            b: [37, 'M3 2V53M3 37C3 14 35 15 35 37C35 60 3 59 3 37'],
+            e: [36, 'M4 38L33 36C33 11 2 13 2 37C2 55 20 60 32 50'],
+            g: [37, 'M34 21V56C34 73 15 75 6 68M34 37C34 13 2 14 2 37C2 59 34 60 34 37'],
+            i: [9, 'M4 21V53M4 3v.3'],
+            l: [9, 'M4 2V53'],
+            m: [56, 'M3 21V53M3 35C3 16 28 13 28 34V53M28 35C28 16 53 13 53 34V53'],
+            o: [37, 'M18 20C-4 20 -4 54 18 54C41 54 41 20 18 20Z'],
+            s: [31, 'M28 23C9 13 -9 32 15 36C43 40 24 62 3 50'],
+            t: [24, 'M10 7V43Q10 55 22 53M1 21H22'],
+            u: [37, 'M3 21V40C3 61 33 57 33 38M33 21V53'],
+            ',': [12, 'M8 51L3 63'],
+            '.': [9, 'M4 52V52.4'],
+            ' ': [16, '']
+        };
 
-        function setMenuOpen(open) {
-            mobileMenu.classList.toggle('hidden', !open);
+        // Returns the text as a decorative SVG; the heading's aria-label carries the real text
+        function lettering(text, color = 'currentColor') {
+            let x = 8;
+            let paths = '';
+            for (const character of text) {
+                const [width, path] = glyphs[character];
+                paths += `<path transform="translate(${x} 7)" d="${path}"/>`;
+                x += width + 12;
+            }
+            // The "g" hangs below the baseline and needs a taller canvas
+            const height = text.includes('g') ? 86 : 70;
+            return `<svg aria-hidden="true" viewBox="0 0 ${x} ${height}" stroke="${color}" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" fill="none">${paths}</svg>`;
+        }
+
+        document.querySelector('h1').innerHTML = lettering('Little games,') + lettering('big smiles.', '#fa5f23');
+        document.querySelectorAll('h2').forEach(heading => {
+            heading.innerHTML = lettering(heading.getAttribute('aria-label'));
+        });
+
+        // Mobile menu
+        const nav = document.querySelector('nav');
+        const menuButton = document.getElementById('menu');
+
+        function toggleMenu(open) {
+            nav.classList.toggle('open', open);
             menuButton.setAttribute('aria-expanded', String(open));
+            menuButton.textContent = open ? '×' : '☰';
         }
 
-        // Mobile menu toggle
-        menuButton.addEventListener('click', function() {
-            setMenuOpen(mobileMenu.classList.contains('hidden'));
+        // The menu carries its own copy of the "Say hello" button
+        nav.append(document.querySelector('header .cta').cloneNode(true));
+        menuButton.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+        nav.addEventListener('click', () => toggleMenu(false));
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') toggleMenu(false);
         });
-
-        // Newsletter form handling
-        document.querySelector('#games form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for subscribing! We\'ll keep you updated on our game development journey.');
-        });
-
-        // Contact form handling
-        document.querySelector('#contact form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thanks for reaching out! We\'ll get back to you soon.');
-        });
-
-        // Smooth scrolling for navigation links
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                // A bare "#" is a placeholder link with no section to scroll to
-                const target = document.getElementById(this.getAttribute('href').slice(1));
-                if (target) {
-                    // Close the mobile menu if open
-                    setMenuOpen(false);
-                    target.scrollIntoView({
-                        behavior: reducedMotion.matches ? 'auto' : 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Memory exercise: repeat a sequence that grows by one segment each round
-        const FIRST_LENGTH = 3;
-        const exercise = document.getElementById('exercise');
-        const segments = [...exercise.querySelectorAll('.segment')];
-        const lengthLabel = document.getElementById('exercise-length');
-        const exerciseStatus = document.getElementById('exercise-status');
-        const sequenceText = document.getElementById('exercise-sequence');
-        const startButton = document.getElementById('exercise-start');
-        let sequence = [];
-        let position = 0;
-        let timers = [];
-
-        function later(action, delay) {
-            timers.push(setTimeout(action, delay));
-        }
-
-        function light(index, duration) {
-            segments[index].classList.add('is-lit');
-            later(() => segments[index].classList.remove('is-lit'), duration);
-        }
-
-        function setRecalling(recalling) {
-            exercise.classList.toggle('is-recalling', recalling);
-            segments.forEach(segment => segment.setAttribute('aria-disabled', String(!recalling)));
-        }
-
-        function addSegment() {
-            // Never the same segment twice in a row, because it would look like a single light
-            let next;
-            do {
-                next = Math.floor(Math.random() * segments.length);
-            } while (next === sequence[sequence.length - 1]);
-            sequence.push(next);
-        }
-
-        function showSequence() {
-            position = 0;
-            lengthLabel.textContent = sequence.length;
-            exerciseStatus.textContent = 'Watch closely.';
-            sequenceText.textContent = 'Segments ' + sequence.map(index => index + 1).join(', ');
-            sequence.forEach((index, step) => later(() => light(index, 500), 600 + step * 750));
-            later(() => {
-                sequenceText.textContent = '';
-                exerciseStatus.textContent = 'Your turn: repeat the ' + sequence.length + ' segments in order.';
-                setRecalling(true);
-            }, 600 + sequence.length * 750);
-        }
-
-        function startExercise() {
-            timers.forEach(clearTimeout);
-            timers = [];
-            segments.forEach(segment => segment.classList.remove('is-lit'));
-            setRecalling(false);
-            sequence = [];
-            while (sequence.length < FIRST_LENGTH) addSegment();
-            startButton.textContent = 'Start over';
-            showSequence();
-        }
-
-        function endExercise() {
-            setRecalling(false);
-            const held = sequence.length - 1;
-            // Shows the segment that was expected
-            light(sequence[position], 1500);
-            lengthLabel.textContent = held < FIRST_LENGTH ? '' : held;
-            exerciseStatus.textContent = held < FIRST_LENGTH
-                ? 'That one slipped away. The segment lit now came next.'
-                : 'You held ' + held + '. In 1956 George Miller put the limit at seven, plus or minus two.';
-            startButton.textContent = 'Try again';
-        }
-
-        function recall(index) {
-            if (!exercise.classList.contains('is-recalling')) return;
-            if (index !== sequence[position]) {
-                endExercise();
-                return;
-            }
-            light(index, 250);
-            position++;
-            if (position === sequence.length) {
-                setRecalling(false);
-                exerciseStatus.textContent = 'Correct. One more.';
-                addSegment();
-                later(showSequence, 1000);
-            }
-        }
-
-        segments.forEach((segment, index) => {
-            segment.setAttribute('role', 'button');
-            segment.setAttribute('tabindex', '0');
-            segment.setAttribute('aria-label', 'Segment ' + (index + 1));
-            segment.addEventListener('click', () => recall(index));
-            segment.addEventListener('keydown', e => {
-                if (e.key !== 'Enter' && e.key !== ' ') return;
-                e.preventDefault();
-                if (!e.repeat) recall(index);
-            });
-        });
-        setRecalling(false);
-        startButton.addEventListener('click', startExercise);
-
-        // Reveal game cards on scroll
-        const revealObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
-        document.querySelectorAll('.game-card').forEach(card => revealObserver.observe(card));
     </script>
 </body>
 </html>
